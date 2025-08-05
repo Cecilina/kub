@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: node
+  name: node
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: node
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: node
+    spec:
+      containers:
+        - image: cecilina/kub-data:3.0
+          name: kub-data
+          ports:
+            - containerPort: 3000
+          resources: {}
+          volumeMounts:
+            - mountPath: /app/story
+              name: stories
+          env:
+            - name: STORY_PATH
+              valueFrom:
+                configMapKeyRef:
+                  key: STORY_PATH
+                  name: environment
+      volumes:
+        - name: stories
+          persistentVolumeClaim:
+            claimName: stories-pvc
+status: {}
