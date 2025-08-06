@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tasks-deployment
+  labels:
+    app: tasks
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tasks
+  template:
+    metadata:
+      labels:
+        app: tasks
+    spec:
+      containers:
+        - name: tasks
+          image: cecilina/tasks-api:latest
+          ports:
+            - containerPort: 8000
+          env:
+            - name: AUTH_URL
+              value: "auth-service.default"
+            - name: TASKS_FOLDER
+              value: "tasks"
