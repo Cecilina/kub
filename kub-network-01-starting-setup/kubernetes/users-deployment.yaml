@@ -19,3 +19,7 @@ spec:
           image: cecilina/users-api:latest
           ports:
             - containerPort: 8080
+        - name: auth
+          image: cecilina/auth-api:latest
+          ports:
+            - containerPort: 80
